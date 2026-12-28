@@ -1,0 +1,39 @@
+@model HomeViewModel
+@{
+    ViewData["Title"] = "Home";
+}
+<section class="intro">
+    <h1>A small shop to try big libraries in</h1>
+    <p>Search, cart, address check, payment and messaging, each behind an interface with a real provider and a local stand-in.</p>
+    <a class="btn btn-primary" asp-controller="Catalog" asp-action="Index">Browse products</a>
+</section>
+
+<section aria-labelledby="best-sellers">
+    <h2 id="best-sellers">Best sellers</h2>
+    <div class="product-grid">
+        @foreach (ProductSearchDocument product in Model.BestSellers)
+        {
+            <partial name="_Product" model="product" />
+        }
+    </div>
+</section>
+
+<section aria-labelledby="integrations">
+    <h2 id="integrations">Behind the shop</h2>
+    <p>What answers each capability in this process. Add the provider's settings to switch from local to live.</p>
+    <div class="table-responsive">
+        <table class="table">
+            <thead><tr><th scope="col">Capability</th><th scope="col">Provider</th><th scope="col">Mode</th></tr></thead>
+            <tbody>
+                @foreach (var integration in Model.Integrations)
+                {
+                    <tr>
+                        <th scope="row">@integration.Capability</th>
+                        <td>@integration.Provider</td>
+                        <td><span class="mode @(integration.IsLive ? "mode-live" : "")">@(integration.IsLive ? "Live" : "Local")</span></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

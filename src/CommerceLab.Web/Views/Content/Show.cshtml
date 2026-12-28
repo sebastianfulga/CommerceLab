@@ -1,0 +1,11 @@
+@model ContentDocument
+@{
+    ViewData["Title"] = Model.Title;
+}
+<article class="narrow">
+    <h1>@Model.Title</h1>
+    @foreach (string paragraph in Model.Paragraphs)
+    {
+        <p>@paragraph</p>
+    }
+</article>

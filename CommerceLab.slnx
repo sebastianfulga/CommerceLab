@@ -1,0 +1,27 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/CommerceLab.Domain/CommerceLab.Domain.csproj" />
+    <Project Path="src/CommerceLab.Application/CommerceLab.Application.csproj" />
+    <Project Path="src/CommerceLab.Infrastructure/CommerceLab.Infrastructure.csproj" />
+    <Project Path="src/CommerceLab.Api/CommerceLab.Api.csproj" />
+    <Project Path="src/CommerceLab.Web/CommerceLab.Web.csproj" />
+    <Project Path="src/CommerceLab.Worker/CommerceLab.Worker.csproj" />
+    <Project Path="src/CommerceLab.Functions/CommerceLab.Functions.csproj" />
+    <Project Path="src/CommerceLab.DataGenerator/CommerceLab.DataGenerator.csproj" />
+  </Folder>
+  <Folder Name="/benchmarks/">
+    <Project Path="benchmarks/CommerceLab.Benchmarks/CommerceLab.Benchmarks.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/CommerceLab.UnitTests/CommerceLab.UnitTests.csproj" />
+    <Project Path="tests/CommerceLab.IntegrationTests/CommerceLab.IntegrationTests.csproj" />
+  </Folder>
+  <Folder Name="/solution/">
+    <File Path=".editorconfig" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+    <File Path="README.md" />
+    <File Path="compose.yaml" />
+    <File Path="global.json" />
+  </Folder>
+</Solution>

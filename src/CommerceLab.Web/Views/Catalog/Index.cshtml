@@ -1,0 +1,87 @@
+@model CatalogViewModel
+@{
+    ViewData["Title"] = "Products";
+    CatalogFilter filter = Model.Filter;
+    ProductSearchResult result = Model.Result;
+
+    // Keeps the chosen value in the list even when it has no matches.
+    IEnumerable<KeyValuePair<string, int>> Options(string facet, string? selected)
+    {
+        var counts = result.Facets.TryGetValue(facet, out var values) ? values : new Dictionary<string, int>();
+        return selected is null || counts.ContainsKey(selected) ? counts : counts.Append(new(selected, 0));
+    }
+}
+<h1>Products</h1>
+
+<form method="get" class="filters">
+    <div>
+        <label class="form-label" for="text">Search</label>
+        <input class="form-control" type="search" id="text" name="text" value="@filter.Text" maxlength="100" />
+    </div>
+    <div>
+        <label class="form-label" for="category">Category</label>
+        <select class="form-select" id="category" name="category">
+            <option value="">All</option>
+            @foreach (var (value, count) in Options("category", filter.Category))
+            {
+                <option value="@value" selected="@(value == filter.Category)">@value (@count)</option>
+            }
+        </select>
+    </div>
+    <div>
+        <label class="form-label" for="brand">Brand</label>
+        <select class="form-select" id="brand" name="brand">
+            <option value="">All</option>
+            @foreach (var (value, count) in Options("brand", filter.Brand))
+            {
+                <option value="@value" selected="@(value == filter.Brand)">@value (@count)</option>
+            }
+        </select>
+    </div>
+    <div>
+        <label class="form-label" for="sort">Sort by</label>
+        <select class="form-select" id="sort" name="sort">
+            <option value="Relevance" selected="@(filter.Sort == ProductSort.Relevance)">Relevance</option>
+            <option value="PriceAscending" selected="@(filter.Sort == ProductSort.PriceAscending)">Lowest price</option>
+            <option value="PriceDescending" selected="@(filter.Sort == ProductSort.PriceDescending)">Highest price</option>
+            <option value="BestSelling" selected="@(filter.Sort == ProductSort.BestSelling)">Best selling</option>
+        </select>
+    </div>
+    <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="new" name="new" value="true" checked="@filter.New" />
+        <label class="form-check-label" for="new">New only</label>
+    </div>
+    <button class="btn btn-primary">Apply</button>
+</form>
+
+<p class="result-count" role="status">@result.TotalCount @(result.TotalCount == 1 ? "product" : "products")</p>
+
+@if (result.Items.Count == 0)
+{
+    <p>Nothing matches these filters. <a asp-action="Index">Clear them</a> to see everything.</p>
+}
+else
+{
+    <div class="product-grid">
+        @foreach (ProductSearchDocument product in result.Items)
+        {
+            <partial name="_Product" model="product" />
+        }
+    </div>
+}
+
+@if (result.PageCount > 1)
+{
+    <nav aria-label="Pages">
+        <ul class="pagination">
+            @for (int number = 1; number <= result.PageCount; number++)
+            {
+                <li class="page-item @(number == result.Page ? "active" : "")">
+                    <a class="page-link" aria-current="@(number == result.Page ? "page" : null)" asp-action="Index"
+                       asp-route-text="@filter.Text" asp-route-category="@filter.Category" asp-route-brand="@filter.Brand"
+                       asp-route-sort="@filter.Sort" asp-route-new="@filter.New" asp-route-pageNumber="@number">@number</a>
+                </li>
+            }
+        </ul>
+    </nav>
+}

@@ -1,0 +1,27 @@
+@model Order
+@{
+    bool paid = Model.Status == OrderStatus.Paid;
+    ViewData["Title"] = paid ? "Order placed" : "Payment not confirmed";
+}
+<div class="narrow">
+    <h1>@ViewData["Title"]</h1>
+    @if (paid)
+    {
+        <p>Thank you. Your order number is <code>@Model.Id</code>.</p>
+    }
+    else
+    {
+        <p>The payment provider did not confirm the payment. Do not pay again. Quote order <code>@Model.Id</code> when you contact us.</p>
+    }
+    <table class="table">
+        <tbody>
+            @foreach (OrderLine line in Model.Lines)
+            {
+                <tr><td>@line.Quantity × @line.ProductName</td><td class="text-end">@Money.Format(line.UnitPrice * line.Quantity)</td></tr>
+            }
+            <tr><td>Tax</td><td class="text-end">@Money.Format(Model.Tax)</td></tr>
+            <tr><th scope="row">Total</th><td class="text-end"><strong>@Money.Format(Model.Total)</strong></td></tr>
+        </tbody>
+    </table>
+    <a class="btn btn-primary" asp-controller="Catalog" asp-action="Index">Back to products</a>
+</div>

@@ -1,0 +1,46 @@
+@inject CartCookie CartCookie
+@{
+    CartDto? cart = await CartCookie.FindCartAsync(Context.RequestAborted);
+    int itemCount = cart?.Lines.Sum(line => line.Quantity) ?? 0;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - CommerceLab</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" />
+    <script src="~/lib/bootstrap/bootstrap.bundle.min.js" defer></script>
+</head>
+<body>
+    <a class="visually-hidden-focusable" href="#main">Skip to content</a>
+    <header class="site-header">
+        <nav class="navbar navbar-expand-md" aria-label="Main">
+            <div class="container">
+                <a class="navbar-brand" asp-controller="Home" asp-action="Index">CommerceLab</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#site-menu"
+                        aria-controls="site-menu" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="site-menu">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item"><a class="nav-link" asp-controller="Catalog" asp-action="Index">Products</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Content" asp-action="Show" asp-route-uid="about">About</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Content" asp-action="Show" asp-route-uid="shipping">Shipping</a></li>
+                    </ul>
+                    <a class="nav-link cart-link" asp-controller="Cart" asp-action="Index">Cart (@itemCount)</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <main id="main" class="container">
+        @RenderBody()
+    </main>
+    <footer class="site-footer">
+        <div class="container">
+            A sample shop. Nothing here is for sale. <a asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </footer>
+</body>
+</html>

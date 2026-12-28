@@ -1,0 +1,65 @@
+@model CartDto?
+@{
+    ViewData["Title"] = "Cart";
+}
+<h1>Cart</h1>
+
+@if (TempData["Message"] is string message)
+{
+    <div class="alert alert-warning" role="alert">@message</div>
+}
+
+@if (Model is null || Model.Lines.Count == 0)
+{
+    <p>Your cart is empty. <a asp-controller="Catalog" asp-action="Index">Browse products</a> to fill it.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table cart-table">
+            <thead>
+                <tr>
+                    <th scope="col">Product</th>
+                    <th scope="col">Price</th>
+                    <th scope="col">Quantity</th>
+                    <th scope="col" class="text-end">Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (CartLineDto line in Model.Lines)
+                {
+                    <tr>
+                        <th scope="row">
+                            <svg class="dot" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="5" fill="@line.ColorHex" /></svg>
+                            @line.Name, @line.Color
+                        </th>
+                        <td>@Money.Format(line.UnitPrice)</td>
+                        <td>
+                            <div class="quantity">
+                                <form asp-action="Update" method="post">
+                                    <input type="hidden" name="productId" value="@line.ProductId" />
+                                    <input class="form-control form-control-sm" type="number" name="quantity" value="@line.Quantity"
+                                           min="1" max="@Cart.MaxQuantityPerItem" required aria-label="Quantity of @line.Name in @line.Color" />
+                                    <button class="btn btn-outline-secondary btn-sm">Update</button>
+                                </form>
+                                <form asp-action="Update" method="post">
+                                    <input type="hidden" name="productId" value="@line.ProductId" />
+                                    <input type="hidden" name="quantity" value="0" />
+                                    <button class="btn btn-link btn-sm" aria-label="Remove @line.Name in @line.Color">Remove</button>
+                                </form>
+                            </div>
+                        </td>
+                        <td class="text-end">@Money.Format(line.LineTotal)</td>
+                    </tr>
+                }
+            </tbody>
+            <tfoot>
+                <tr>
+                    <th scope="row" colspan="3">Subtotal, before tax</th>
+                    <td class="text-end"><strong>@Money.Format(Model.Subtotal)</strong></td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+    <a class="btn btn-primary" asp-controller="Checkout" asp-action="Index">Go to checkout</a>
+}

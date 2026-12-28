@@ -1,0 +1,17 @@
+@model ErrorViewModel
+@{
+    bool notFound = Model.Status == 404;
+    ViewData["Title"] = notFound ? "Page not found" : "Something went wrong";
+}
+<div class="narrow">
+    <h1>@ViewData["Title"]</h1>
+    @if (notFound)
+    {
+        <p>There is no page at this address. <a asp-controller="Catalog" asp-action="Index">Look at the products</a> instead.</p>
+    }
+    else
+    {
+        <p>The request could not be completed. If it keeps failing, search the server log for this id:</p>
+        <p><code>@Model.RequestId</code></p>
+    }
+</div>

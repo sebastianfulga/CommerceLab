@@ -1,0 +1,10 @@
+**/bin/
+**/obj/
+**/.vs/
+**/.idea/
+**/*.user
+**/appsettings.Development.json
+**/local.settings.json
+tests/
+benchmarks/
+*.md

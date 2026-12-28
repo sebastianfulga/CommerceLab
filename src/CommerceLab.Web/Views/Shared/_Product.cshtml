@@ -1,0 +1,18 @@
+@model ProductSearchDocument
+<article class="product">
+    <svg class="swatch" viewBox="0 0 160 100" role="img" aria-label="Shade: @Model.Color">
+        <rect width="160" height="100" fill="@Model.ColorHex" />
+    </svg>
+    @if (Model.IsNewArrival)
+    {
+        <span class="tag">New</span>
+    }
+    <h3>@Model.Name</h3>
+    <p class="meta">@Model.Brand, @Model.Color</p>
+    <p class="description">@Model.Description</p>
+    <form asp-controller="Cart" asp-action="Add" method="post" class="product-action">
+        <input type="hidden" name="productId" value="@Model.Id" />
+        <span class="price">@Money.Format(Model.Price)</span>
+        <button class="btn btn-primary btn-sm" aria-label="Add @Model.Name in @Model.Color to the cart">Add to cart</button>
+    </form>
+</article>

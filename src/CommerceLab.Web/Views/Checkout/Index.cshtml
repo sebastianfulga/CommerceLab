@@ -1,0 +1,94 @@
+@model CheckoutViewModel
+@{
+    ViewData["Title"] = "Checkout";
+}
+<h1>Checkout</h1>
+
+<div class="checkout">
+    <form asp-action="Index" method="post">
+        <div asp-validation-summary="All" class="alert alert-danger" role="alert"></div>
+
+        <fieldset>
+            <legend>Contact</legend>
+            <div class="field">
+                <label class="form-label" asp-for="Form.Email"></label>
+                <input class="form-control" asp-for="Form.Email" autocomplete="email" required />
+            </div>
+            <div class="field-row">
+                <div class="field">
+                    <label class="form-label" asp-for="Form.FirstName"></label>
+                    <input class="form-control" asp-for="Form.FirstName" autocomplete="given-name" required />
+                </div>
+                <div class="field">
+                    <label class="form-label" asp-for="Form.LastName"></label>
+                    <input class="form-control" asp-for="Form.LastName" autocomplete="family-name" required />
+                </div>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Shipping address</legend>
+            <div class="field">
+                <label class="form-label" asp-for="Form.Line1"></label>
+                <input class="form-control" asp-for="Form.Line1" autocomplete="address-line1" required />
+            </div>
+            <div class="field">
+                <label class="form-label" asp-for="Form.Line2"></label>
+                <input class="form-control" asp-for="Form.Line2" autocomplete="address-line2" />
+            </div>
+            <div class="field-row">
+                <div class="field">
+                    <label class="form-label" asp-for="Form.City"></label>
+                    <input class="form-control" asp-for="Form.City" autocomplete="address-level2" required />
+                </div>
+                <div class="field">
+                    <label class="form-label" asp-for="Form.State"></label>
+                    <input class="form-control" asp-for="Form.State" autocomplete="address-level1" />
+                </div>
+            </div>
+            <div class="field-row">
+                <div class="field">
+                    <label class="form-label" asp-for="Form.PostalCode"></label>
+                    <input class="form-control" asp-for="Form.PostalCode" autocomplete="postal-code" required />
+                </div>
+                <div class="field">
+                    <label class="form-label" asp-for="Form.CountryCode"></label>
+                    <select class="form-select" asp-for="Form.CountryCode" autocomplete="country">
+                        <option value="US">United States</option>
+                        <option value="CA">Canada</option>
+                        <option value="FR">France</option>
+                        <option value="GB">United Kingdom</option>
+                        <option value="RO">Romania</option>
+                    </select>
+                </div>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Payment</legend>
+            <div class="field">
+                <label class="form-label" asp-for="Form.PaymentNonce"></label>
+                <select class="form-select" asp-for="Form.PaymentNonce" aria-describedby="payment-help">
+                    <option value="fake-valid-nonce">Card that is accepted</option>
+                    <option value="fake-processor-declined-visa-nonce">Card that is declined</option>
+                </select>
+                <div id="payment-help" class="form-text">
+                    Braintree test values. They work with the local stand-in and with the Braintree sandbox. No card is charged.
+                </div>
+            </div>
+        </fieldset>
+
+        <button class="btn btn-primary">Place order</button>
+    </form>
+
+    <aside aria-labelledby="summary">
+        <h2 id="summary">Your order</h2>
+        <ul>
+            @foreach (CartLineDto line in Model.Cart.Lines)
+            {
+                <li><span>@line.Quantity × @line.Name, @line.Color</span><span>@Money.Format(line.LineTotal)</span></li>
+            }
+            <li class="total"><span>Subtotal, before tax</span><span>@Money.Format(Model.Cart.Subtotal)</span></li>
+        </ul>
+    </aside>
+</div>
