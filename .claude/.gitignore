@@ -1,0 +1,3 @@
+# Personal overrides stay on your machine.
+settings.local.json
+worktrees/
