@@ -1,6 +1,6 @@
-# CommerceLab
+# CommerceLab (Libraries.Platform)
 
-A small shop built to try out libraries in a realistic setting. Search, address checks, payments, content, caching, messaging, files and telemetry each sit behind an interface with two implementations: the real provider and a local stand-in. The solution therefore runs without any account, and you can switch one capability at a time to the real thing.
+CommerceLab, also called Libraries.Platform, is a small shop built to try out libraries in a realistic setting. Search, address checks, payments, content, caching, messaging, files and telemetry each sit behind an interface with two implementations: the real provider and a local stand-in. The solution therefore runs without any account, and you can switch one capability at a time to the real thing.
 
 ## Run it
 
